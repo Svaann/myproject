@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Token Purchase</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/web3/4.0.3/web3.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@walletconnect/web3-provider@1.7.8/dist/umd/index.min.js"></script>
 <style>
+/* Your existing CSS remains the same */
 .token-purchase-container {
 font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
 color: #F0F0F0;
@@ -108,76 +108,6 @@ background-color: #555;
 cursor: not-allowed;
 opacity: 0.7;
 }
-.token-purchase-container .wallet-modal {
-display: none;
-position: fixed;
-top: 0;
-left: 0;
-width: 100%;
-height: 100%;
-background-color: rgba(0,0,0,0.9);
-z-index: 1000;
-overflow: auto;
-}
-.token-purchase-container .wallet-modal-content {
-background-color: #121212;
-margin: 20px auto;
-padding: 25px;
-border-radius: 12px;
-width: 90%;
-max-width: 400px;
-box-shadow: 0 5px 20px rgba(0,0,0,0.5);
-position: relative;
-animation: modalFadeIn 0.3s ease-out;
-}
-@keyframes modalFadeIn {
-from { opacity: 0; transform: translateY(-20px); }
-to { opacity: 1; transform: translateY(0); }
-}
-.token-purchase-container .wallet-modal-header {
-display: flex;
-justify-content: space-between;
-align-items: center;
-margin-bottom: 20px;
-}
-.token-purchase-container .wallet-modal-title {
-font-size: 1.4rem;
-font-weight: 600;
-color: #F0F0F0;
-}
-.token-purchase-container .wallet-modal-close {
-font-size: 1.8rem;
-font-weight: 300;
-color: #AAA;
-cursor: pointer;
-transition: color 0.2s;
-}
-.token-purchase-container .wallet-modal-close:hover {
-color: #FFF;
-}
-.token-purchase-container .wallet-btn {
-display: flex;
-align-items: center;
-width: 100%;
-padding: 14px 16px;
-margin-bottom: 12px;
-background-color: #222;
-border: 1px solid #333;
-border-radius: 10px;
-font-size: 1rem;
-color: #F0F0F0;
-cursor: pointer;
-transition: all 0.2s;
-}
-.token-purchase-container .wallet-btn:hover {
-background-color: #2A2A2A;
-transform: translateY(-2px);
-}
-.token-purchase-container .wallet-btn img {
-width: 24px;
-height: 24px;
-margin-right: 12px;
-}
 .token-purchase-container #tokenPrice {
 color: #;
 font-weight: 600;
@@ -234,10 +164,6 @@ font-size: 0.8rem;
 padding: 12px;
 font-size: 0.95rem;
 }
-.token-purchase-container .wallet-modal-content {
-margin: 10% auto;
-padding: 20px;
-}
 }
 
 @media (max-width: 360px) {
@@ -274,48 +200,34 @@ flex: 0 0 45%;
 </div>
 </div>
 
-<button id="connectBtn">Connect Wallet</button>
+<!-- EXTERNAL REACT WALLET BUTTON WILL APPEAR HERE -->
+<div id="root"></div>
+
 <button id="buyBtn" disabled>Buy TCOIN</button>
 
 <div id="statusMessage" class="status-message"></div>
+</div>
 
-<!-- Wallet Connection Modal -->
-<div id="walletModal" class="wallet-modal">
-<div class="wallet-modal-content">
-<div class="wallet-modal-header">
-<div class="wallet-modal-title">Connect Wallet</div>
-<span class="wallet-modal-close">&times;</span>
-</div>
-<button class="wallet-btn" id="coreWalletBtn">
-<img src="https://upload.wikimedia.org/wikipedia/commons/3/3e/Avalanche_logo_without_text-1.png" alt="Core">
-Core Wallet
-</button>
-<button class="wallet-btn" id="metamaskBtn">
-<img src="https://upload.wikimedia.org/wikipedia/commons/3/3e/Avalanche_logo_without_text-1.png" alt="Metamask">
-Metamask
-</button>
-<button class="wallet-btn" id="coinbaseBtn">
-<img src="https://upload.wikimedia.org/wikipedia/commons/3/3e/Avalanche_logo_without_text-1.png" alt="Coinbase">
-Coinbase Wallet
-</button>
-<button class="wallet-btn" id="trustBtn">
-<img src="https://upload.wikimedia.org/wikipedia/commons/3/3e/Avalanche_logo_without_text-1.png" alt="Trust">
-Trust Wallet
-</button>
-</div>
-</div>
+<script type="module" src="/src/main.tsx"></script>
 
 <script>
 // Global variables
 let web3Instance;
 let contract;
-const contractAddress = "0x706F6C28441f4a6a804173BC3F8A95a1552D3f81";
-const contractABI = [ { "inputs": [ { "internalType": "address", "name": "owner", "type": "address" } ], "name": "OwnableInvalidOwner", "type": "error" }, { "inputs": [ { "internalType": "address", "name": "account", "type": "address" } ], "name": "OwnableUnauthorizedAccount", "type": "error" }, { "anonymous": false, "inputs": [ { "indexed": true, "internalType": "address", "name": "previousOwner", "type": "address" }, { "indexed": true, "internalType": "address", "name": "newOwner", "type": "address" } ], "name": "OwnershipTransferred", "type": "event" }, { "anonymous": false, "inputs": [ { "indexed": false, "internalType": "address", "name": "buyer", "type": "address" }, { "indexed": false, "internalType": "uint256", "name": "avaxPaid", "type": "uint256" }, { "indexed": false, "internalType": "uint256", "name": "tokenAmount", "type": "uint256" } ], "name": "TokensPurchased", "type": "event" }, { "inputs": [], "name": "buyTokens", "outputs": [], "stateMutability": "payable", "type": "function" }, { "inputs": [], "name": "renounceOwnership", "outputs": [], "stateMutability": "nonpayable", "type": "function" }, { "inputs": [ { "internalType": "address", "name": "newOwner", "type": "address" } ], "name": "transferOwnership", "outputs": [], "stateMutability": "nonpayable", "type": "function" }, { "stateMutability": "payable", "type": "receive" }, { "inputs": [], "name": "withdrawAvax", "outputs": [], "stateMutability": "nonpayable", "type": "function" }, { "inputs": [], "name": "withdrawUnsoldTokens", "outputs": [], "stateMutability": "nonpayable", "type": "function" }, { "inputs": [ { "internalType": "contract IERC20", "name": "token_", "type": "address" } ], "stateMutability": "nonpayable", "type": "constructor" }, { "inputs": [], "name": "AVAX_USD_FEED", "outputs": [ { "internalType": "contract AggregatorV3Interface", "name": "", "type": "address" } ], "stateMutability": "view", "type": "function" }, { "inputs": [], "name": "BASE_PRICE", "outputs": [ { "internalType": "uint256", "name": "", "type": "uint256" } ], "stateMutability": "view", "type": "function" }, { "inputs": [], "name": "getAvaxUsdPrice", "outputs": [ { "internalType": "uint256", "name": "", "type": "uint256" } ], "stateMutability": "view", "type": "function" }, { "inputs": [], "name": "getCurrentTokenPrice", "outputs": [ { "internalType": "uint256", "name": "", "type": "uint256" } ], "stateMutability": "view", "type": "function" }, { "inputs": [], "name": "INCREMENT_INTERVAL", "outputs": [ { "internalType": "uint256", "name": "", "type": "uint256" } ], "stateMutability": "view", "type": "function" }, { "inputs": [], "name": "owner", "outputs": [ { "internalType": "address", "name": "", "type": "address" } ], "stateMutability": "view", "type": "function" }, { "inputs": [], "name": "PRICE_INCREMENT", "outputs": [ { "internalType": "uint256", "name": "", "type": "uint256" } ], "stateMutability": "view", "type": "function" }, { "inputs": [], "name": "START_TIME", "outputs": [ { "internalType": "uint256", "name": "", "type": "uint256" } ], "stateMutability": "view", "type": "function" }, { "inputs": [], "name": "token", "outputs": [ { "internalType": "contract IERC20", "name": "", "type": "address" } ], "stateMutability": "view", "type": "function" }, { "inputs": [], "name": "totalTokensSold", "outputs": [ { "internalType": "uint256", "name": "", "type": "uint256" } ], "stateMutability": "view", "type": "function" } ];
+const contractAddress = "0xc80a2aCC66fac00De5bEe60Bc97acA8575e9108A";
+const contractABI = [ { "inputs": [ { "internalType": "uint256", "name": "tokenAmount", "type": "uint256" } ], "name": "buyExactTokens", "outputs": [], "stateMutability": "payable", "type": "function" }, { "inputs": [], "name": "buyTokens", "outputs": [], "stateMutability": "payable", "type": "function" }, { "inputs": [ { "internalType": "contract IERC20", "name": "token_", "type": "address" } ], "stateMutability": "nonpayable", "type": "constructor" }, { "inputs": [ { "internalType": "address", "name": "owner", "type": "address" } ], "name": "OwnableInvalidOwner", "type": "error" }, { "inputs": [ { "internalType": "address", "name": "account", "type": "address" } ], "name": "OwnableUnauthorizedAccount", "type": "error" }, { "anonymous": false, "inputs": [ { "indexed": true, "internalType": "address", "name": "previousOwner", "type": "address" }, { "indexed": true, "internalType": "address", "name": "newOwner", "type": "address" } ], "name": "OwnershipTransferred", "type": "event" }, { "inputs": [], "name": "renounceOwnership", "outputs": [], "stateMutability": "nonpayable", "type": "function" }, { "anonymous": false, "inputs": [ { "indexed": false, "internalType": "address", "name": "buyer", "type": "address" }, { "indexed": false, "internalType": "uint256", "name": "avaxPaid", "type": "uint256" }, { "indexed": false, "internalType": "uint256", "name": "tokenAmount", "type": "uint256" } ], "name": "TokensPurchased", "type": "event" }, { "inputs": [ { "internalType": "address", "name": "newOwner", "type": "address" } ], "name": "transferOwnership", "outputs": [], "stateMutability": "nonpayable", "type": "function" }, { "inputs": [], "name": "withdrawAvax", "outputs": [], "stateMutability": "nonpayable", "type": "function" }, { "inputs": [], "name": "withdrawUnsoldTokens", "outputs": [], "stateMutability": "nonpayable", "type": "function" }, { "stateMutability": "payable", "type": "receive" }, { "inputs": [], "name": "AVAX_USD_FEED", "outputs": [ { "internalType": "contract AggregatorV3Interface", "name": "", "type": "address" } ], "stateMutability": "view", "type": "function" }, { "inputs": [], "name": "BASE_PRICE", "outputs": [ { "internalType": "uint256", "name": "", "type": "uint256" } ], "stateMutability": "view", "type": "function" }, { "inputs": [], "name": "getAvaxUsdPrice", "outputs": [ { "internalType": "uint256", "name": "", "type": "uint256" } ], "stateMutability": "view", "type": "function" }, { "inputs": [], "name": "getCurrentTokenPrice", "outputs": [ { "internalType": "uint256", "name": "", "type": "uint256" } ], "stateMutability": "view", "type": "function" }, { "inputs": [], "name": "INCREMENT_INTERVAL", "outputs": [ { "internalType": "uint256", "name": "", "type": "uint256" } ], "stateMutability": "view", "type": "function" }, { "inputs": [], "name": "owner", "outputs": [ { "internalType": "address", "name": "", "type": "address" } ], "stateMutability": "view", "type": "function" }, { "inputs": [], "name": "PRICE_INCREMENT", "outputs": [ { "internalType": "uint256", "name": "", "type": "uint256" } ], "stateMutability": "view", "type": "function" }, { "inputs": [], "name": "START_TIME", "outputs": [ { "internalType": "uint256", "name": "", "type": "uint256" } ], "stateMutability": "view", "type": "function" }, { "inputs": [], "name": "token", "outputs": [ { "internalType": "contract IERC20", "name": "", "type": "address" } ], "stateMutability": "view", "type": "function" }, { "inputs": [], "name": "totalTokensSold", "outputs": [ { "internalType": "uint256", "name": "", "type": "uint256" } ], "stateMutability": "view", "type": "function" } ];
 let tokenPrice = 0;
 let userAccount = null;
 
-// Initialize read-only Web3 instance immediately
-const readOnlyWeb3 = new Web3(new Web3.providers.HttpProvider("https://api.avax-test.network/ext/bc/C/rpc"));
+// ===== GLOBAL WALLET STATE MANAGEMENT =====
+window.walletState = {
+  isConnected: false,
+  account: null,
+  web3: null
+};
+
+// FIXED: Use MAINNET RPC instead of testnet
+const readOnlyWeb3 = new Web3(new Web3.providers.HttpProvider("https://api.avax.network/ext/bc/C/rpc"));
 const readOnlyContract = new readOnlyWeb3.eth.Contract(contractABI, contractAddress);
 
 // Helper function to shorten address
@@ -345,30 +257,16 @@ document.getElementById('tcoinUsdPrice').innerHTML = `1 TCOIN = <strong style="c
 // Fetch token price using read-only provider
 async function fetchTokenPrice() {
 try {
+console.log("Fetching token price from Avalanche Mainnet...");
 const price = await readOnlyContract.methods.getCurrentTokenPrice().call();
+console.log("Raw price:", price);
 tokenPrice = readOnlyWeb3.utils.fromWei(price, 'ether');
-// ONLY CHANGE MADE: Format to 8 decimal places for display
 document.getElementById("tokenPrice").innerText = parseFloat(tokenPrice).toFixed(8);
 } catch (error) {
 console.error("Error fetching token price:", error);
-showStatus("Failed to fetch token price. Retrying...", 'error');
+showStatus("Failed to fetch token price: " + error.message, 'error');
 setTimeout(fetchTokenPrice, 5000);
 }
-}
-
-// Modal functions
-function showWalletModal() {
-if (userAccount) {
-showStatus("Wallet already connected", 'success');
-return;
-}
-document.getElementById('walletModal').style.display = 'block';
-document.body.style.overflow = 'hidden';
-}
-
-function closeWalletModal() {
-document.getElementById('walletModal').style.display = 'none';
-document.body.style.overflow = 'auto';
 }
 
 function convertToToken() {
@@ -385,204 +283,165 @@ document.getElementById("avaxInput").value = (tokenAmount * tokenPrice).toFixed(
 }
 }
 
-// Initialize wallet-connected Web3 when user connects
-async function initWalletWeb3() {
-if (window.ethereum) {
-try {
-// Check if web3 is already injected by wallet
-if (window.ethereum.isMetaMask || window.ethereum.isCoinbaseWallet || 
-window.ethereum.isTrust || window.ethereum.isCore) {
-web3Instance = new Web3(window.ethereum);
-} else {
-web3Instance = new Web3(window.ethereum);
+// ===== EXTERNAL WALLET INTEGRATION =====
+let walletCheckInterval;
+
+function checkForExternalWallet() {
+    if (window.ethereum && window.ethereum.selectedAddress) {
+        const account = window.ethereum.selectedAddress;
+        
+        if (account !== userAccount && account !== window.walletState.account) {
+            console.log("External wallet detected:", account);
+            
+            window.walletState.isConnected = true;
+            window.walletState.account = account;
+            window.walletState.web3 = new Web3(window.ethereum);
+            
+            userAccount = account;
+            web3Instance = window.walletState.web3;
+            contract = new web3Instance.eth.Contract(contractABI, contractAddress);
+            
+            enableBuyBtnIfAnyWalletConnected();
+            showStatus("External wallet connected automatically", 'success');
+        }
+    }
 }
 
-// Request account access
-const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
-userAccount = accounts[0];
-// Initialize contract with the proper web3 instance
-contract = new web3Instance.eth.Contract(contractABI, contractAddress);
-document.getElementById('connectBtn').textContent = `Connected: ${shortenAddress(userAccount)}`;
-document.getElementById('buyBtn').disabled = false;
-// Handle account changes
-window.ethereum.on('accountsChanged', (accounts) => {
-if (accounts.length === 0) {
-userAccount = null;
-document.getElementById('connectBtn').textContent = 'Connect Wallet';
-document.getElementById('buyBtn').disabled = true;
-showStatus("Wallet disconnected", 'error');
-} else {
-userAccount = accounts[0];
-document.getElementById('connectBtn').textContent = `Connected: ${shortenAddress(userAccount)}`;
-showStatus("Account changed", 'success');
-}
-});
-// Handle chain changes
-window.ethereum.on('chainChanged', (chainId) => {
-window.location.reload();
-});
-} catch (error) {
-console.error("Error initializing Web3:", error);
-showStatus(error.message, 'error');
-}
-} else {
-showStatus("Web3 wallet not detected. Please install MetaMask or another Web3 wallet.", 'error');
-}
-}
-
-async function connectWallet(walletType) {
-closeWalletModal();
-try {
-await initWalletWeb3();
-showStatus(`${walletType} connected successfully`, 'success');
-} catch (error) {
-console.error("Wallet connection error:", error);
-showStatus(`Failed to connect ${walletType}: ${error.message}`, 'error');
-}
-}
-
-async function buyTokens() {
-if (!userAccount) {
-showStatus("Please connect your wallet first", 'error');
-return;
-}
-
-const avaxAmount = document.getElementById("avaxInput").value;
-if (!avaxAmount || isNaN(avaxAmount) || parseFloat(avaxAmount) <= 0) {
-showStatus("Enter a valid AVAX amount", 'error');
-return;
-}
-
-try {
-showStatus("Processing transaction...", 'loading');
-document.getElementById('buyBtn').disabled = true;
-const value = web3Instance.utils.toWei(avaxAmount, 'ether');
-// Estimate gas first
-const gasEstimate = await contract.methods.buyTokens().estimateGas({
-from: userAccount,
-value: value
-}).catch(err => {
-console.error("Gas estimation failed:", err);
-throw new Error("Failed to estimate gas for transaction");
-});
-// Add 20% buffer to gas estimate using BigInt operations
-const gasWithBuffer = BigInt(gasEstimate) * BigInt(120) / BigInt(100);
-const tx = await contract.methods.buyTokens().send({
-from: userAccount,
-value: value,
-gas: gasWithBuffer.toString() // Convert BigInt to string
-});
-showStatus(`Tokens purchased successfully! TX: ${shortenAddress(tx.transactionHash)}`, 'success');
-// Clear inputs
-document.getElementById("avaxInput").value = '';
-document.getElementById("tokenInput").value = '';
-// Refresh token price
-await fetchTokenPrice();
-} catch (error) {
-console.error("Transaction error:", error);
-let errorMessage = error.message;
-// Simplify common error messages
-if (errorMessage.includes('User denied transaction')) {
-errorMessage = "Transaction was rejected by user";
-} else if (errorMessage.includes('insufficient funds')) {
-errorMessage = "Insufficient funds for transaction";
-} else if (errorMessage.includes('gas')) {
-errorMessage = "Transaction failed (gas related issue)";
-} else if (errorMessage.includes('underpriced')) {
-errorMessage = "Gas price too low";
-}
-showStatus(`Transaction failed: ${errorMessage}`, 'error');
-} finally {
-document.getElementById('buyBtn').disabled = false;
-}
-}
-
-function showStatus(message, type) {
-const statusElement = document.getElementById('statusMessage');
-statusElement.textContent = message;
-statusElement.className = 'status-message';
-if (type === 'success') {
-statusElement.classList.add('status-success');
-} else if (type === 'error') {
-statusElement.classList.add('status-error');
-} else if (type === 'loading') {
-statusElement.classList.add('status-loading');
-}
-setTimeout(() => {
-statusElement.className = 'status-message';
-}, 5000);
-}
-
-// Initialize everything when page loads
-window.addEventListener('load', async () => {
-// Set up event listeners
-document.getElementById('connectBtn').addEventListener('click', showWalletModal);
-document.getElementById('buyBtn').addEventListener('click', buyTokens);
-document.getElementById('avaxInput').addEventListener('input', convertToToken);
-document.getElementById('tokenInput').addEventListener('input', convertToAvax);
-document.querySelector('.wallet-modal-close').addEventListener('click', closeWalletModal);
-document.getElementById('coreWalletBtn').addEventListener('click', () => connectWallet('Core'));
-document.getElementById('metamaskBtn').addEventListener('click', () => connectWallet('Metamask'));
-document.getElementById('coinbaseBtn').addEventListener('click', () => connectWallet('Coinbase'));
-document.getElementById('trustBtn').addEventListener('click', () => connectWallet('Trust'));
-// Close modal when clicking outside
-document.getElementById('walletModal').addEventListener('click', (e) => {
-if (e.target === document.getElementById('walletModal')) {
-closeWalletModal();
-}
-});
-
-// Initialize app
-updateTcoinUsdPrice();
-await fetchTokenPrice();
-// Check if wallet is already connected
-if (window.ethereum && window.ethereum.selectedAddress) {
-try {
-await initWalletWeb3();
-} catch (error) {
-console.error("Error initializing existing connection:", error);
-}
-}
-// Update USD price every minute
-setInterval(updateTcoinUsdPrice, 60000);
-// Update token price every 30 seconds
-setInterval(fetchTokenPrice, 30000);
-});
-
-// ===== GLOBAL WALLET MONITOR =====
 function enableBuyBtnIfAnyWalletConnected() {
     try {
         const buyBtn = document.getElementById('buyBtn');
         if (!buyBtn) return;
-        if ((window.ethereum && window.ethereum.selectedAddress) || userAccount) {
-            buyBtn.disabled = false;
-        } else {
-            buyBtn.disabled = true;
+        
+        const isConnected = 
+            window.walletState.isConnected || 
+            (window.ethereum && window.ethereum.selectedAddress) || 
+            userAccount;
+        
+        buyBtn.disabled = !isConnected;
+    } catch(e) { 
+        console.error("Global wallet monitor error:", e); 
+    }
+}
+
+// Global function that your React app can call directly:
+window.connectExternalWallet = function(account, web3) {
+    console.log("External wallet connected via direct function call:", account);
+    
+    window.walletState.isConnected = true;
+    window.walletState.account = account;
+    window.walletState.web3 = web3;
+    
+    userAccount = account;
+    web3Instance = web3;
+    contract = new web3Instance.eth.Contract(contractABI, contractAddress);
+    
+    enableBuyBtnIfAnyWalletConnected();
+    showStatus("External wallet connected successfully", 'success');
+};
+
+// Update buyTokens function
+async function buyTokens() {
+    checkForExternalWallet();
+    
+    const account = window.walletState.account || userAccount;
+    const web3 = window.walletState.web3 || web3Instance;
+    
+    if (!account) {
+        showStatus("Please connect your wallet first", 'error');
+        return;
+    }
+
+    const avaxAmount = document.getElementById("avaxInput").value;
+    if (!avaxAmount || isNaN(avaxAmount) || parseFloat(avaxAmount) <= 0) {
+        showStatus("Enter a valid AVAX amount", 'error');
+        return;
+    }
+
+    try {
+        showStatus("Processing transaction...", 'loading');
+        document.getElementById('buyBtn').disabled = true;
+        
+        const contractInstance = contract || new web3.eth.Contract(contractABI, contractAddress);
+        const value = web3.utils.toWei(avaxAmount, 'ether');
+        
+        const gasEstimate = await contractInstance.methods.buyTokens().estimateGas({
+            from: account,
+            value: value
+        }).catch(err => {
+            console.error("Gas estimation failed:", err);
+            throw new Error("Failed to estimate gas for transaction");
+        });
+        
+        const gasWithBuffer = BigInt(gasEstimate) * BigInt(120) / BigInt(100);
+        const tx = await contractInstance.methods.buyTokens().send({
+            from: account,
+            value: value,
+            gas: gasWithBuffer.toString()
+        });
+        
+        showStatus(`Tokens purchased successfully! TX: ${shortenAddress(tx.transactionHash)}`, 'success');
+        
+        document.getElementById("avaxInput").value = '';
+        document.getElementById("tokenInput").value = '';
+        
+        await fetchTokenPrice();
+    } catch (error) {
+        console.error("Transaction error:", error);
+        let errorMessage = error.message;
+        
+        if (errorMessage.includes('User denied transaction')) {
+            errorMessage = "Transaction was rejected by user";
+        } else if (errorMessage.includes('insufficient funds')) {
+            errorMessage = "Insufficient funds for transaction";
+        } else if (errorMessage.includes('gas')) {
+            errorMessage = "Transaction failed (gas related issue)";
+        } else if (errorMessage.includes('underpriced')) {
+            errorMessage = "Gas price too low";
         }
-    } catch(e) { console.error("Global wallet monitor error:", e); }
+        
+        showStatus(`Transaction failed: ${errorMessage}`, 'error');
+    } finally {
+        document.getElementById('buyBtn').disabled = false;
+    }
 }
 
-// Run once on page load
-window.addEventListener('load', enableBuyBtnIfAnyWalletConnected);
-
-// Listen for account changes
-if (window.ethereum) {
-    window.ethereum.on('accountsChanged', enableBuyBtnIfAnyWalletConnected);
+function showStatus(message, type) {
+    const statusElement = document.getElementById('statusMessage');
+    statusElement.textContent = message;
+    statusElement.className = 'status-message';
+    if (type === 'success') {
+        statusElement.classList.add('status-success');
+    } else if (type === 'error') {
+        statusElement.classList.add('status-error');
+    } else if (type === 'loading') {
+        statusElement.classList.add('status-loading');
+    }
+    setTimeout(() => {
+        statusElement.className = 'status-message';
+    }, 5000);
 }
 
-// Run periodically every 2 seconds just in case
-setInterval(enableBuyBtnIfAnyWalletConnected, 2000);
+// Initialize everything when page loads
+window.addEventListener('load', async () => {
+    document.getElementById('buyBtn').addEventListener('click', buyTokens);
+    document.getElementById('avaxInput').addEventListener('input', convertToToken);
+    document.getElementById('tokenInput').addEventListener('input', convertToAvax);
 
-
-
+    updateTcoinUsdPrice();
+    await fetchTokenPrice();
+    
+    if (window.ethereum && window.ethereum.selectedAddress) {
+        const account = window.ethereum.selectedAddress;
+        window.connectExternalWallet(account, new Web3(window.ethereum));
+    }
+    
+    walletCheckInterval = setInterval(checkForExternalWallet, 1000);
+    setTimeout(checkForExternalWallet, 500);
+    setInterval(enableBuyBtnIfAnyWalletConnected, 1000);
+    
+    setInterval(updateTcoinUsdPrice, 60000);
+    setInterval(fetchTokenPrice, 30000);
+});
 </script>
-</div>
 </body>
-</html>
-
-    </div>
-
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
 </html>
